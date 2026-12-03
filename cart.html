@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - ShopEase Explore Plus+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-section" onclick="location.href='index.html'" style="cursor:pointer;">
+            <h2>ShopEase</h2>
+            <span class="plus-badge">Explore <i>Plus+</i></span>
+        </div>
+
+        <div class="nav-links">
+            <button class="nav-link-btn" onclick="location.href='index.html'">← Continue Shopping</button>
+            <button class="nav-link-btn" onclick="location.href='wishlist.html'">❤️ Wishlist (<span id="likedCount">0</span>)</button>
+            <button class="nav-link-btn" onclick="location.href='orders.html'">📦 Orders (<span id="ordersCount">0</span>)</button>
+            <button class="account-pill" onclick="location.href='account.html'">
+                <span class="avatar-circle">M</span>
+                <span id="navAccountName">Mr_Manish</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <div class="page-card">
+            <h2>🛒 Shopping Cart (<span id="modalCartItemsCount">0</span>)</h2>
+
+            <div class="delivery-banner-strip">
+                <span>🏠 Deliver to: <strong>Mr_Manish</strong></span>
+                <span class="free-text">FREE Delivery</span>
+            </div>
+
+            <div class="pincode-box">
+                <input type="text" id="cartPincodeInput" maxlength="6" placeholder="Enter 6-digit Pincode (e.g. 388001)">
+                <button type="button" onclick="checkPincodeStatus('cartPincodeInput', 'cartPincodeResult')">Check Delivery</button>
+                <div id="cartPincodeResult" class="pincode-result"></div>
+            </div>
+
+            <div id="cartItemsContainer" class="cart-items"></div>
+
+            <div class="coupon-box">
+                <div class="coupon-row">
+                    <input type="text" id="couponInput" placeholder="Apply Coupon (SAVE10 or PLUSEXTRA)">
+                    <button type="button" onclick="applyCouponCode()">Apply</button>
+                </div>
+                <small class="coupon-hint">Try <b>SAVE10</b> (10% off) or <b>PLUSEXTRA</b> (₹150 off above ₹999)</small>
+                <div id="couponStatusMsg" class="coupon-status"></div>
+            </div>
+
+            <div class="customer-form">
+                <h4>Delivery Details</h4>
+                <input type="text" id="custName" placeholder="Enter Full Name" value="Mr_Manish" required>
+                <input type="text" id="custPhone" placeholder="Enter Mobile Number" required>
+                <textarea id="custAddress" rows="2" placeholder="Enter Delivery Address (City, Pincode)" required></textarea>
+            </div>
+
+            <div class="payment-section">
+                <h4>Select Payment Method</h4>
+                <div class="payment-options">
+                    <label class="pay-option">
+                        <input type="radio" name="paymentMethod" value="Cash on Delivery" checked onchange="togglePaymentBox()">
+                        <span>💵 Cash (COD)</span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="paymentMethod" value="UPI" onchange="togglePaymentBox()">
+                        <span>📱 UPI</span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="paymentMethod" value="QR Code" onchange="togglePaymentBox()">
+                        <span>🔳 QR Code</span>
+                    </label>
+                </div>
+
+                <div id="upiInputBox" class="pay-detail-box" style="display:none;">
+                    <label>Enter UPI ID:</label>
+                    <input type="text" id="upiIdInput" placeholder="mr_manish@okaxis / 9876543210@ybl">
+                </div>
+
+                <div id="qrCodeBox" class="pay-detail-box qr-center" style="display:none;">
+                    <p><strong>Scan & Pay via Any UPI App</strong></p>
+                    <img id="dynamicQrImg" src="" alt="Payment QR Code" class="qr-img">
+                    <p class="qr-amount">Payable Amount: ₹<span id="qrPayAmount">0</span></p>
+                    <small>UPI ID: shopease.explore@okicici</small>
+                </div>
+            </div>
+
+            <div class="bill-summary">
+                <div class="summary-row"><span>Subtotal:</span> <span>₹<span id="subTotal">0</span></span></div>
+                <div class="summary-row" id="couponDiscountRow" style="display:none; color:#2e7d32; font-weight:600;">
+                    <span>Coupon Discount (<span id="appliedCouponCode"></span>):</span>
+                    <span>-₹<span id="couponDiscountAmt">0</span></span>
+                </div>
+                <div class="summary-row"><span>GST (18%):</span> <span>₹<span id="gstAmount">0</span></span></div>
+                <div class="summary-row"><span>Delivery Charges:</span> <span class="free-text">FREE</span></div>
+                <hr>
+                <div class="summary-row total-row"><span>Total Payable:</span> <span>₹<span id="grandTotal">0</span></span></div>
+            </div>
+
+            <button class="checkout-btn" onclick="generateInvoice()">Place Order</button>
+        </div>
+    </main>
+
+    <div id="invoiceModal" class="modal">
+        <div class="modal-content invoice-box">
+            <div class="order-success-banner">
+                <div class="checkmark-wrapper">
+                    <svg class="checkmark-svg" viewBox="0 0 52 52">
+                        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+                <h3 class="success-title">Order Placed Successfully!</h3>
+                <p class="success-sub">Thank you for shopping with ShopEase Explore Plus+</p>
+            </div>
+
+            <div class="invoice-header">
+                <div>
+                    <h2>ShopEase <small>Explore Plus+</small></h2>
+                    <p>Order Confirmed ✅</p>
+                </div>
+                <div class="invoice-meta">
+                    <p><strong>Order ID:</strong> <span id="invNumber"></span></p>
+                    <p><strong>Date:</strong> <span id="invDate"></span></p>
+                </div>
+            </div>
+            <hr>
+            <div class="invoice-customer">
+                <p><strong>Customer:</strong> <span id="invCustName"></span></p>
+                <p><strong>Phone:</strong> <span id="invCustPhone"></span></p>
+                <p><strong>Delivery Address:</strong> <span id="invCustAddress"></span></p>
+                <p><strong>Payment Method:</strong> <span id="invPaymentMethod"></span></p>
+            </div>
+
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="invoiceTableBody"></tbody>
+            </table>
+
+            <div class="invoice-totals">
+                <p>Subtotal: ₹<span id="invSubTotal"></span></p>
+                <p>Discount: -₹<span id="invDiscount"></span></p>
+                <p>GST (18%): ₹<span id="invGst"></span></p>
+                <h3>Total Payable: ₹<span id="invGrandTotal"></span></h3>
+            </div>
+
+            <p class="thank-you">Order placed successfully! Track it anytime in My Orders.</p>
+        </div>
+
+        <div class="invoice-actions">
+            <button class="print-btn" onclick="closeInvoice(); location.href='orders.html';">View My Orders</button>
+            <button class="close-inv-btn" onclick="closeInvoice()">Done</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="bottom-nav-item" onclick="location.href='index.html'">
+            <span>🏠</span>
+            <small>Home</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='categories.html'">
+            <span>🗂️</span>
+            <small>Categories</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='account.html'">
+            <span>👤</span>
+            <small>Account</small>
+        </button>
+        <button class="bottom-nav-item active" onclick="location.href='cart.html'">
+            <span>🛒</span>
+            <small>Cart (<span id="cartCount">0</span>)</small>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

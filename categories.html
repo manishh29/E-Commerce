@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - ShopEase Explore Plus+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-section" onclick="location.href='index.html'" style="cursor:pointer;">
+            <h2>ShopEase</h2>
+            <span class="plus-badge">Explore <i>Plus+</i></span>
+        </div>
+
+        <div class="nav-links">
+            <button class="nav-link-btn" onclick="location.href='index.html'">Home</button>
+            <button class="nav-link-btn" onclick="location.href='wishlist.html'">❤️ Wishlist (<span id="likedCount">0</span>)</button>
+            <button class="nav-link-btn" onclick="location.href='orders.html'">📦 Orders (<span id="ordersCount">0</span>)</button>
+            <button class="cart-btn" onclick="location.href='cart.html'">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </button>
+            <button class="account-pill" onclick="location.href='account.html'">
+                <span class="avatar-circle">M</span>
+                <span id="navAccountName">Mr_Manish</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <div class="page-card">
+            <h2>🗂️ All Categories & Sub-Categories</h2>
+            <p class="cat-modal-sub">Tap any category or item to jump straight to deals</p>
+
+            <div class="cat-hub-grid">
+                <div class="cat-hub-card">
+                    <h3>🎧 Electronics</h3>
+                    <div class="subcat-chips">
+                        <button onclick="goToShopWithSearch('Electronics', 'Headphones')">Headphones</button>
+                        <button onclick="goToShopWithSearch('Electronics', 'Watch')">Smart Watches</button>
+                        <button onclick="goToShopWithSearch('Electronics', 'Speaker')">Speakers</button>
+                    </div>
+                    <button class="cat-all-link" onclick="goToShopWithSearch('Electronics', '')">View All Electronics →</button>
+                </div>
+
+                <div class="cat-hub-card">
+                    <h3>👗 Fashion & Ethnic</h3>
+                    <div class="subcat-chips">
+                        <button onclick="goToShopWithSearch('Fashion', 'Saree')">Sarees</button>
+                        <button onclick="goToShopWithSearch('Fashion', 'Shirt')">Men's Shirts</button>
+                        <button onclick="goToShopWithSearch('Fashion', 'T-Shirt')">T-Shirts</button>
+                    </div>
+                    <button class="cat-all-link" onclick="goToShopWithSearch('Fashion', '')">View All Fashion →</button>
+                </div>
+
+                <div class="cat-hub-card">
+                    <h3>🏠 Home & Kitchen</h3>
+                    <div class="subcat-chips">
+                        <button onclick="goToShopWithSearch('Home', 'Cookware')">Cookware</button>
+                        <button onclick="goToShopWithSearch('Home', 'Lamp')">LED Lamps</button>
+                        <button onclick="goToShopWithSearch('Home', 'Container')">Storage</button>
+                        <button onclick="goToShopWithSearch('Home', 'Decor')">Wall & Showpiece</button>
+                    </div>
+                    <button class="cat-all-link" onclick="goToShopWithSearch('Home', '')">View All Home →</button>
+                </div>
+
+                <div class="cat-hub-card">
+                    <h3>✨ Beauty & Care</h3>
+                    <div class="subcat-chips">
+                        <button onclick="goToShopWithSearch('Beauty', 'Face Wash')">Face & Serum</button>
+                        <button onclick="goToShopWithSearch('Beauty', 'Lipstick')">Lipstick</button>
+                        <button onclick="goToShopWithSearch('Beauty', 'Lotion')">Body Lotion</button>
+                    </div>
+                    <button class="cat-all-link" onclick="goToShopWithSearch('Beauty', '')">View All Beauty →</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="bottom-nav-item" onclick="location.href='index.html'">
+            <span>🏠</span>
+            <small>Home</small>
+        </button>
+        <button class="bottom-nav-item active" onclick="location.href='categories.html'">
+            <span>🗂️</span>
+            <small>Categories</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='account.html'">
+            <span>👤</span>
+            <small>Account</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='cart.html'">
+            <span>🛒</span>
+            <small>Cart (<span id="cartCount">0</span>)</small>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

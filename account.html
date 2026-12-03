@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - ShopEase Explore Plus+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-section" onclick="location.href='index.html'" style="cursor:pointer;">
+            <h2>ShopEase</h2>
+            <span class="plus-badge">Explore <i>Plus+</i></span>
+        </div>
+
+        <div class="nav-links">
+            <button class="nav-link-btn" onclick="location.href='index.html'">Home</button>
+            <button class="nav-link-btn" onclick="location.href='categories.html'">Categories</button>
+            <button class="nav-link-btn" onclick="location.href='wishlist.html'">❤️ Wishlist (<span id="likedCount">0</span>)</button>
+            <button class="nav-link-btn" onclick="location.href='orders.html'">📦 Orders (<span id="ordersCount">0</span>)</button>
+            <button class="cart-btn" onclick="location.href='cart.html'">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <div class="page-card">
+            <div class="fk-account-top">
+                <div>
+                    <h2 id="accDisplayName">Hey, Mr_Manish</h2>
+                    <small>@Mr_Manish • ShopEase Plus+ Member</small>
+                </div>
+                <button class="help-pill-btn" onclick="alert('ShopEase 24x7 Customer Support • Demo Help Center')">🎧 Help</button>
+            </div>
+
+            <div class="supercoin-card">
+                <div>
+                    <strong>Your SuperCoin balance</strong>
+                    <p class="plus-subtext">Extra SuperCoins & rewards with ✦ Plus+ Silver</p>
+                </div>
+                <span class="coin-badge">🪙 120</span>
+            </div>
+
+            <div class="fk-quick-grid">
+                <button class="fk-quick-btn" onclick="location.href='orders.html'">
+                    <span>📦</span>
+                    <strong>My Orders (<span id="accOrdersCount">0</span>)</strong>
+                </button>
+                <button class="fk-quick-btn" onclick="location.href='wishlist.html'">
+                    <span>🤍</span>
+                    <strong>Wishlist (<span id="accLikedCount">0</span>)</strong>
+                </button>
+            </div>
+
+            <h4 class="fk-group-title">Finance Options</h4>
+            <div class="fk-menu-list">
+                <div class="fk-menu-row" onclick="alert('Instant Loan upto ₹15,00,000 • Demo Preview')">
+                    <div><strong>💰 Instant Loan upto ₹15,00,000</strong><br><small>100% digital approval (Demo)</small></div>
+                    <span>›</span>
+                </div>
+                <div class="fk-menu-row" onclick="alert('Pre-Approved Plus+ Credit Card • 1% cashback (Demo)')">
+                    <div><strong>💳 Pre-Approved ShopEase Card</strong><br><small>1% cashback on UPI & card spends</small></div>
+                    <span>›</span>
+                </div>
+                <div class="fk-menu-row" onclick="alert('No Cost EMI options available on eligible products')">
+                    <div><strong>📅 ShopEase Easy EMI</strong><br><small>Up to ₹2 Lakh Credit • No Cost EMI</small></div>
+                    <span>›</span>
+                </div>
+            </div>
+
+            <h4 class="fk-group-title">Recently Viewed Items</h4>
+            <div id="recentViewedContainer" class="recent-viewed-row"></div>
+
+            <h4 class="fk-group-title">Profile Settings</h4>
+            <div class="fk-menu-list">
+                <div class="fk-menu-row" onclick="editAccountNameDemo()">
+                    <div><strong>👤 Edit Profile</strong><br><small>Change display name for demo session</small></div>
+                    <span>›</span>
+                </div>
+                <div class="fk-menu-row" onclick="alert('Saved Address: 288, Main Market, India • Demo')">
+                    <div><strong>📍 Saved Addresses</strong><br><small>Manage delivery locations</small></div>
+                    <span>›</span>
+                </div>
+                <div class="fk-menu-row" onclick="alert('Current Language: English')">
+                    <div><strong>🌐 Change Language</strong><br><small class="lang-tag">English</small></div>
+                    <span>›</span>
+                </div>
+                <div class="fk-menu-row" onclick="alert('Order & Offer notifications enabled')">
+                    <div><strong>🔔 Notification Settings</strong><br><small>Deals, price drops & order alerts</small></div>
+                    <span>›</span>
+                </div>
+                <div class="fk-menu-row" onclick="alert('Gift Card balance: ₹500 • Demo Preview')">
+                    <div><strong>🎁 Gift Card</strong><br><small>Add or view gift cards</small></div>
+                    <span>›</span>
+                </div>
+                <div class="fk-menu-row" onclick="alert('Privacy & 1 Active Device (Browser Session)')">
+                    <div><strong>🔒 Privacy & Manage Devices</strong><br><small>1 active device</small></div>
+                    <span>›</span>
+                </div>
+                <div class="fk-menu-row" onclick="location.href='admin.html'">
+                    <div><strong>🛠️ Admin Portal (Password Protected)</strong><br><small>Add or manage store items (Admin only)</small></div>
+                    <span>›</span>
+                </div>
+            </div>
+
+            <div class="logout-box">
+                <button class="logout-outline-btn" onclick="alert('Demo Account remains active as Mr_Manish')">Log out (Demo)</button>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="bottom-nav-item" onclick="location.href='index.html'">
+            <span>🏠</span>
+            <small>Home</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='categories.html'">
+            <span>🗂️</span>
+            <small>Categories</small>
+        </button>
+        <button class="bottom-nav-item active" onclick="location.href='account.html'">
+            <span>👤</span>
+            <small>Account</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='cart.html'">
+            <span>🛒</span>
+            <small>Cart (<span id="cartCount">0</span>)</small>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

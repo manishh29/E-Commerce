@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - ShopEase Explore Plus+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-section" onclick="location.href='index.html'" style="cursor:pointer;">
+            <h2>ShopEase</h2>
+            <span class="plus-badge">Explore <i>Plus+</i></span>
+        </div>
+
+        <div class="nav-links">
+            <button class="nav-link-btn" onclick="location.href='index.html'">← Storefront</button>
+            <button class="nav-link-btn" onclick="location.href='categories.html'">Categories</button>
+            <button class="nav-link-btn" onclick="location.href='orders.html'">📦 Orders (<span id="ordersCount">0</span>)</button>
+            <button class="cart-btn" onclick="location.href='cart.html'">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </button>
+            <button class="account-pill" onclick="location.href='account.html'">
+                <span class="avatar-circle">M</span>
+                <span id="navAccountName">Mr_Manish</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <!-- Admin Password Login Box -->
+        <div id="adminLoginBox" class="page-card admin-login-card">
+            <span class="admin-role-badge">ADMIN ACCESS ONLY</span>
+            <h2>🔐 Admin Login</h2>
+            <p class="cat-modal-sub">Enter admin password to add or manage store items. Normal users cannot access this panel.</p>
+
+            <form onsubmit="verifyAdminPassword(event)" class="admin-login-form">
+                <input type="password" id="adminPasswordInput" placeholder="Enter Admin Password" required>
+                <button type="submit" class="checkout-btn">Unlock Admin Panel</button>
+            </form>
+            <p id="adminLoginError" class="admin-error-msg"></p>
+        </div>
+
+        <!-- Protected Admin Dashboard (Visible Only After Password) -->
+        <div id="adminDashboardBox" class="page-card" style="display:none;">
+            <div class="page-title-row">
+                <div>
+                    <span class="admin-role-badge">VERIFIED ADMIN</span>
+                    <h2 style="margin-top:4px;">🛠️ Admin Inventory Manager</h2>
+                </div>
+                <button type="button" class="clear-history-btn" onclick="logoutAdmin()">🔒 Lock Admin</button>
+            </div>
+
+            <form id="addItemForm" onsubmit="addNewAdminItem(event)" class="admin-item-form">
+                <div class="admin-form-grid">
+                    <div>
+                        <label>Product Name *</label>
+                        <input type="text" id="newProdName" placeholder="e.g. Fast Charger 65W" required>
+                    </div>
+                    <div>
+                        <label>Category *</label>
+                        <select id="newProdCategory" required>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Home">Home</option>
+                            <option value="Beauty">Beauty</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Selling Price (₹) *</label>
+                        <input type="number" id="newProdPrice" min="1" placeholder="e.g. 599" required>
+                    </div>
+                    <div>
+                        <label>MRP (₹) *</label>
+                        <input type="number" id="newProdMrp" min="1" placeholder="e.g. 1299" required>
+                    </div>
+                    <div>
+                        <label>Image File Name / URL *</label>
+                        <input type="text" id="newProdImg" placeholder="e.g. watch1.jpg or home1.jpg" value="home1.jpg" required>
+                    </div>
+                    <div>
+                        <label>Seller Name</label>
+                        <input type="text" id="newProdSeller" placeholder="ShopEase Verified Seller" value="ShopEase Official Store">
+                    </div>
+                </div>
+
+                <div style="margin-top:10px;">
+                    <label>Highlights (comma separated)</label>
+                    <input type="text" id="newProdHighlights" placeholder="Fast charging, Durable build, 6 months warranty">
+                </div>
+
+                <button type="submit" class="checkout-btn" style="margin-top:14px;">+ Add New Item to Store</button>
+            </form>
+
+            <h3 style="margin:24px 0 10px;">Admin Added Items (<span id="adminCustomCount">0</span>)</h3>
+            <div id="adminCustomItemsList" class="cart-items"></div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="bottom-nav-item" onclick="location.href='index.html'">
+            <span>🏠</span>
+            <small>Home</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='categories.html'">
+            <span>🗂️</span>
+            <small>Categories</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='account.html'">
+            <span>👤</span>
+            <small>Account</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='cart.html'">
+            <span>🛒</span>
+            <small>Cart (<span id="cartCount">0</span>)</small>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

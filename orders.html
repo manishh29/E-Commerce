@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - ShopEase Explore Plus+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-section" onclick="location.href='index.html'" style="cursor:pointer;">
+            <h2>ShopEase</h2>
+            <span class="plus-badge">Explore <i>Plus+</i></span>
+        </div>
+
+        <div class="nav-links">
+            <button class="nav-link-btn" onclick="location.href='index.html'">Home</button>
+            <button class="nav-link-btn" onclick="location.href='categories.html'">Categories</button>
+            <button class="nav-link-btn" onclick="location.href='wishlist.html'">❤️ Wishlist (<span id="likedCount">0</span>)</button>
+            <button class="cart-btn" onclick="location.href='cart.html'">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </button>
+            <button class="account-pill" onclick="location.href='account.html'">
+                <span class="avatar-circle">M</span>
+                <span id="navAccountName">Mr_Manish</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <div class="page-card">
+            <div class="page-title-row">
+                <h2>📦 My Orders (<span id="ordersCount">0</span>)</h2>
+                <button type="button" class="clear-history-btn" onclick="clearAllOrdersHistory()">🗑️ Clear All History</button>
+            </div>
+            <div id="ordersListContainer" class="cart-items"></div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="bottom-nav-item" onclick="location.href='index.html'">
+            <span>🏠</span>
+            <small>Home</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='categories.html'">
+            <span>🗂️</span>
+            <small>Categories</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='account.html'">
+            <span>👤</span>
+            <small>Account</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='cart.html'">
+            <span>🛒</span>
+            <small>Cart (<span id="cartCount">0</span>)</small>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

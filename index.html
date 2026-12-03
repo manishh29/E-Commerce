@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase Explore Plus+ - Home & Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-section" onclick="location.href='index.html'" style="cursor:pointer;">
+            <h2>ShopEase</h2>
+            <span class="plus-badge">Explore <i>Plus+</i></span>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search for products, brands and more..." onkeyup="searchAndScroll()">
+            <button onclick="searchAndScroll()">Search</button>
+        </div>
+
+        <div class="nav-links">
+            <button class="nav-link-btn" onclick="location.href='index.html'">Home</button>
+            <button class="nav-link-btn" onclick="location.href='categories.html'">Categories</button>
+            <button class="nav-link-btn" onclick="location.href='wishlist.html'">❤️ Wishlist (<span id="likedCount">0</span>)</button>
+            <button class="nav-link-btn" onclick="location.href='orders.html'">📦 Orders (<span id="ordersCount">0</span>)</button>
+            <button class="cart-btn" onclick="location.href='cart.html'">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </button>
+            <button class="account-pill" onclick="location.href='account.html'">
+                <span class="avatar-circle">M</span>
+                <span id="navAccountName">Mr_Manish</span>
+            </button>
+        </div>
+    </header>
+
+    <section id="homeSection" class="home-page">
+        <div class="hero-section">
+            <div class="hero-text">
+                <span class="sale-tag">GRAND FESTIVE & MEGA LOOT SALE</span>
+                <h1>Welcome to ShopEase Explore Plus+</h1>
+                <p>Best Deals, Best Quality! Get up to 70% off on top Fashion, Electronics, Beauty, and Home Essentials with Free Home Delivery.</p>
+                <div class="hero-btns">
+                    <button class="shop-now-btn" onclick="scrollToSection('shopSection')">🛍️ Shop Now</button>
+                    <button class="explore-btn" onclick="selectCategoryAndScroll('Fashion')">Explore Fashion</button>
+                </div>
+            </div>
+            <div class="hero-image-box">
+                <img src="banner.jpeg" alt="ShopEase Mega Sale Banner" onerror="this.src='https://via.placeholder.com/500x320/ffe500/212121?text=ShopEase+Sale+Banner'">
+            </div>
+        </div>
+
+        <div class="mock-ad-banner">
+            <div class="mock-ad-left">
+                <span class="ad-tag">SPONSORED AD • DEMO</span>
+                <strong>Exclusive Plus+ Festive Savings for @Mr_Manish!</strong>
+                <span>Use code <b>SAVE10</b> for 10% off on your cart.</span>
+            </div>
+            <button class="mock-ad-btn" onclick="scrollToSection('shopSection')">Explore Offer →</button>
+        </div>
+
+        <div class="features-strip">
+            <div class="feature-item">🚚 <strong>Free Delivery</strong><br><small>On all orders across India</small></div>
+            <div class="feature-item">💰 <strong>Lowest Prices</strong><br><small>Direct factory & wholesale rates</small></div>
+            <div class="feature-item">🔄 <strong>Easy Return & Warranty</strong><br><small>Verified sellers & support</small></div>
+            <div class="feature-item">📦 <strong>Live Shipping Status</strong><br><small>Track status in My Orders</small></div>
+        </div>
+
+        <div class="home-categories">
+            <h3>Shop By Top Categories</h3>
+            <div class="cat-cards-grid">
+                <div class="cat-card" onclick="selectCategoryAndScroll('Electronics')">
+                    <img src="ele.jpg.jpg" alt="Electronics" onerror="this.src='https://via.placeholder.com/150?text=Electronics'">
+                    <p>Electronics</p>
+                </div>
+                <div class="cat-card" onclick="selectCategoryAndScroll('Fashion')">
+                    <img src="fashion.jpg.jpg" alt="Fashion" onerror="this.src='https://via.placeholder.com/150?text=Fashion'">
+                    <p>Fashion & Ethnic</p>
+                </div>
+                <div class="cat-card" onclick="selectCategoryAndScroll('Home')">
+                    <img src="home.jpg.jpg" alt="Home" onerror="this.src='https://via.placeholder.com/150?text=Home'">
+                    <p>Home & Kitchen</p>
+                </div>
+                <div class="cat-card" onclick="selectCategoryAndScroll('Beauty')">
+                    <img src="beauty.jpg.jpg" alt="Beauty" onerror="this.src='https://via.placeholder.com/150?text=Beauty'">
+                    <p>Beauty & Care</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shopSection" class="shop-container">
+        <div class="shop-header">
+            <h2 class="section-title">Trending Deals For You</h2>
+            <div class="shop-controls-right">
+                <div class="category-bar">
+                    <button class="cat-btn active" onclick="filterCategory('All', this)">All Products</button>
+                    <button class="cat-btn" onclick="filterCategory('Electronics', this)">Electronics</button>
+                    <button class="cat-btn" onclick="filterCategory('Fashion', this)">Fashion & Ethnic</button>
+                    <button class="cat-btn" onclick="filterCategory('Home', this)">Home & Kitchen</button>
+                    <button class="cat-btn" onclick="filterCategory('Beauty', this)">Beauty & Care</button>
+                </div>
+                <select id="sortSelect" class="sort-select" onchange="filterProducts()">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="low-high">Price: Low to High</option>
+                    <option value="high-low">Price: High to Low</option>
+                    <option value="rating">Customer Rating: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 <strong>ShopEase Explore Plus+</strong> | Online Shopping Store</p>
+        <p class="follow-title">Follow Us On</p>
+        <div class="social-links">
+            <a href="#homeSection" class="social-pill" onclick="showMockSocial('Instagram')">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#E1306C" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                </svg>
+                <span>Instagram</span>
+            </a>
+            <a href="#homeSection" class="social-pill" onclick="showMockSocial('Facebook')">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#1877F2" d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                </svg>
+                <span>Facebook</span>
+            </a>
+            <a href="#homeSection" class="social-pill" onclick="showMockSocial('Twitter')">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#1DA1F2" d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                </svg>
+                <span>Twitter</span>
+            </a>
+        </div>
+        <small class="demo-note">Trusted by 50 Cr+ Shoppers • Demo Preview: Account (Mr_Manish), Social Links & Ads are simulated.</small>
+    </footer>
+
+    <nav class="bottom-nav">
+        <button class="bottom-nav-item active" onclick="location.href='index.html'">
+            <span>🏠</span>
+            <small>Home</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='categories.html'">
+            <span>🗂️</span>
+            <small>Categories</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='account.html'">
+            <span>👤</span>
+            <small>Account</small>
+        </button>
+        <button class="bottom-nav-item" onclick="location.href='cart.html'">
+            <span>🛒</span>
+            <small>Cart (<span id="cartCount">0</span>)</small>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
