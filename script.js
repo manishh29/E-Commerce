@@ -134,7 +134,7 @@ const defaultProducts = [
         mrp: 699,
         rating: "4.3",
         ratingCount: 412,
-        img: "lips.jpg.jpg",
+        img: "face.jpg.jpg",
         seller: "PureGlow Naturals",
         warranty: "Dermatologically Tested",
         returnPolicy: "7 Days Return (Unopened)",
